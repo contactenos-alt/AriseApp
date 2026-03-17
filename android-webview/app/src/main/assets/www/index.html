@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#090d1d" />
+    <meta name="description" content="AriseApp: sistema de hábitos con misiones, XP, logros y estadísticas semanales." />
+    <link rel="manifest" href="manifest.json" />
+    <link rel="icon" href="icons/icon-192.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+    <title>AriseApp</title>
+  </head>
+  <body>
+    <div class="anime-bg" aria-hidden="true"></div>
+    <main class="app-shell">
+      <header class="panel hero">
+        <p class="subtitle">Sistema del Cazador</p>
+        <h1>AriseApp</h1>
+        <div class="hunter">Cazador Arrows</div>
+      </header>
+
+      <section class="panel status" aria-label="Nivel y experiencia">
+        <div class="status__row">
+          <span>Nivel</span>
+          <strong id="levelValue">1</strong>
+        </div>
+        <div class="xp">
+          <div class="xp__meta">
+            <span>XP</span>
+            <span id="xpLabel">0 / 100</span>
+          </div>
+          <div class="xp__bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div id="xpFill" class="xp__fill"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel panel--glow" aria-label="Misiones del día">
+        <div class="panel__title-row">
+          <h2>Misiones del día</h2>
+          <small id="todayLabel"></small>
+        </div>
+        <ul id="missionsList" class="missions"></ul>
+      </section>
+
+      <section class="panel" aria-label="Estadísticas semanales">
+        <h2>Estadísticas semanales</h2>
+        <div class="weekly-stats">
+          <article>
+            <small>XP (7 días)</small>
+            <strong id="weeklyXp">0</strong>
+          </article>
+          <article>
+            <small>Misiones completadas</small>
+            <strong id="weeklyMissions">0</strong>
+          </article>
+          <article>
+            <small>Días perfectos</small>
+            <strong id="weeklyPerfectDays">0</strong>
+          </article>
+        </div>
+        <div id="weeklyBars" class="weekly-bars" aria-label="Progreso por día"></div>
+      </section>
+
+      <section class="panel" aria-label="Temporizador">
+        <h2>Temporizador</h2>
+        <div class="timer">
+          <input id="minutesInput" type="number" min="1" max="180" value="15" aria-label="Minutos" />
+          <button id="startTimerBtn" class="btn">Iniciar</button>
+          <button id="stopTimerBtn" class="btn btn--ghost">Detener</button>
+        </div>
+        <p id="timerDisplay" class="timer__display">15:00</p>
+      </section>
+
+      <section class="panel" aria-label="Logros">
+        <h2>Logros</h2>
+        <ul id="achievementsList" class="achievements"></ul>
+      </section>
+
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+      <div id="levelUpOverlay" class="overlay" aria-hidden="true">
+        <div class="overlay__card">
+          <h2>¡LEVEL UP!</h2>
+          <p id="levelUpText"></p>
+        </div>
+      </div>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
