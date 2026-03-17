@@ -1,0 +1,11 @@
+# Node
+node_modules/
+
+# Android / Gradle
+.gradle/
+**/build/
+local.properties
+android-webview/keystore.properties
+
+# OS
+.DS_Store
