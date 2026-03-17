@@ -1,0 +1,78 @@
+workflows:
+  ariseapp-android-debug:
+    name: AriseApp Android Debug APK
+    max_build_duration: 60
+    environment:
+      groups:
+        - google_play # opcional, puedes quitarlo si no usas firma/play
+      vars:
+        PACKAGE_NAME: "com.ariseapp"
+      node: 20
+    triggering:
+      events:
+        - push
+      branch_patterns:
+        - pattern: "*"
+          include: true
+          source: true
+    scripts:
+      - name: Sync web assets into Android project
+        script: |
+          chmod +x scripts/sync-android-assets.sh
+          ./scripts/sync-android-assets.sh
+      - name: Build debug APK
+        script: |
+          cd android-webview
+          if [ -f ./gradlew ]; then
+            chmod +x ./gradlew
+            ./gradlew assembleDebug
+          else
+            gradle assembleDebug
+          fi
+    artifacts:
+      - android-webview/app/build/outputs/**/*.apk
+      - android-webview/app/build/outputs/**/mapping.txt
+    publishing:
+      email:
+        recipients:
+          - your-email@example.com
+
+  ariseapp-android-release-signed:
+    name: AriseApp Android Release APK (signed)
+    max_build_duration: 60
+    environment:
+      android_signing:
+        - arise_keystore
+      vars:
+        CM_KEYSTORE_PATH: Encrypted(...) # configúralo desde Codemagic UI
+        CM_KEYSTORE_PASSWORD: Encrypted(...)
+        CM_KEY_ALIAS: Encrypted(...)
+        CM_KEY_PASSWORD: Encrypted(...)
+    triggering:
+      events:
+        - tag
+      tag_patterns:
+        - pattern: "v*"
+          include: true
+    scripts:
+      - name: Sync web assets into Android project
+        script: |
+          chmod +x scripts/sync-android-assets.sh
+          ./scripts/sync-android-assets.sh
+      - name: Inject signing config and build release APK
+        script: |
+          cat > android-webview/keystore.properties <<EOKS
+          storeFile=${CM_KEYSTORE_PATH}
+          storePassword=${CM_KEYSTORE_PASSWORD}
+          keyAlias=${CM_KEY_ALIAS}
+          keyPassword=${CM_KEY_PASSWORD}
+          EOKS
+          cd android-webview
+          if [ -f ./gradlew ]; then
+            chmod +x ./gradlew
+            ./gradlew assembleRelease
+          else
+            gradle assembleRelease
+          fi
+    artifacts:
+      - android-webview/app/build/outputs/**/*.apk

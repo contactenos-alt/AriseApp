@@ -1,0 +1,11 @@
+{
+  "name": "ariseapp",
+  "version": "1.0.0",
+  "description": "AriseApp PWA + Android WebView wrapper",
+  "main": "app.js",
+  "scripts": {
+    "build": "echo 'Static app, no build step'",
+    "sync:android-assets": "./scripts/sync-android-assets.sh"
+  },
+  "private": true
+}
